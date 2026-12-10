@@ -342,6 +342,10 @@ export default function App() {
   const [hexError, setHexError]= useState("");
   const [palette, setPalette] = useState<string[]>(() => loadList(PALETTE_KEY));
   const [recent, setRecent] = useState<string[]>(() => loadList(RECENT_KEY));
+
+  const removeRecentColor = (color: string) => {
+  setRecent((prev) => prev.filter((c) => c !== color));
+};
   const [copied, setCopied] = useState<string | null>(null);
 
   const [r, g, b] = hslToRgb(hue, sat, light);
@@ -674,6 +678,7 @@ export default function App() {
                   color={c}
                   active={c === hex}
                   onClick={() => handleSwatchClick(c)}
+                   onRemove={() => removeRecentColor(c)}
                 />
               ))}
             </div>
